@@ -21,27 +21,57 @@ button{border:1px solid #829bb9;background:#d7e8ff;color:#0a111b;padding:12px 18
 footer{color:#66758a;font-size:12px;text-align:center;margin:22px 0 0}
 @media(max-width:480px){.top{font-size:10px}.panel{border-radius:12px}}
 
-/* Hidden corner fragments: combine clockwise to decode the next clue. */
-.corner-code{
- position:fixed; z-index:20; font:600 10px/1.2 ui-monospace,monospace;
- letter-spacing:1.5px; color:#111b27; opacity:.72; pointer-events:none;
- user-select:none; padding:5px 7px; background:rgba(15,25,38,.10);
- border:1px solid rgba(17,27,39,.10); border-radius:4px;
+/* Hidden binary corner clues */
+.binary-clue {
+  position: fixed;
+  z-index: 9998;
+  color: #080d14;
+  opacity: .025;
+  font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .12em;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 1px #080d14;
 }
-.corner-code.tl{top:8px;left:8px}
-.corner-code.tr{top:8px;right:8px}
-.corner-code.br{bottom:8px;right:8px}
-.corner-code.bl{bottom:8px;left:8px}
-@media(max-width:480px){.corner-code{font-size:8px;letter-spacing:1px;padding:4px}}
+.binary-tl { top: 10px; left: 10px; }
+.binary-tr { top: 10px; right: 10px; text-align: right; }
+.binary-br { bottom: 10px; right: 10px; text-align: right; }
+.binary-bl { bottom: 10px; left: 10px; }
+
+#displayMode {
+  position: fixed;
+  z-index: 10000;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  opacity: .28;
+  font-size: 19px;
+  line-height: 1;
+}
+#displayMode:hover, #displayMode:focus { opacity: 1; }
+
+/* The page's own inversion mode reveals the corner code */
+html.binary-reveal body { filter: invert(1) hue-rotate(180deg); }
+html.binary-reveal .binary-clue {
+  opacity: 1;
+  color: #fff;
+  text-shadow: none;
+}
+html.binary-reveal #displayMode { opacity: 1; }
 
 </style>
 </head>
 <body>
 
-<div class="corner-code tl" aria-hidden="true">01001110</div>
-<div class="corner-code tr" aria-hidden="true">01000101</div>
-<div class="corner-code br" aria-hidden="true">01011000</div>
-<div class="corner-code bl" aria-hidden="true">01010100</div>
+<div class="binary-clue binary-tl" aria-hidden="true">01101000 01110011 01110100 00101111 01111001 01101111</div>
+<div class="binary-clue binary-tr" aria-hidden="true">01110100 00111010 00101110 01110010 01110011</div>
+<div class="binary-clue binary-br" aria-hidden="true">01110100 00101111 01101101 01100101 01100001</div>
+<div class="binary-clue binary-bl" aria-hidden="true">01110000 00101111 01100101 01100010 01101000</div>
+<button id="displayMode" type="button" aria-label="Toggle display inversion" title="Toggle display inversion">◐</button>
 
 <main>
  <div class="top"><span>Independent puzzle experience</span><span>File 08 / 10</span></div>
@@ -128,6 +158,12 @@ function checkAnswer(){
 function showHint(){const h=document.getElementById('hint');h.textContent="HINT: "+puzzles[current].hint;h.classList.remove('hidden');}
 document.getElementById('gateInput').addEventListener('keydown',e=>{if(e.key==="Enter")unlock();});
 document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==="Enter")checkAnswer();});
+
+const displayModeButton = document.getElementById('displayMode');
+displayModeButton.addEventListener('click', () => {
+  document.documentElement.classList.toggle('binary-reveal');
+});
+
 </script>
 </body>
 </html>
