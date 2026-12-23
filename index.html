@@ -14,7 +14,7 @@ h1{font-size:clamp(34px,8vw,58px);letter-spacing:.12em;line-height:1.05;margin:0
 .tag{color:var(--accent);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.code{font:600 clamp(21px,5vw,30px)/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#d8e8ff;overflow-wrap:anywhere;margin:18px 0}
 input{width:100%;background:#080d14;border:1px solid #35465d;border-radius:10px;padding:14px 15px;color:var(--text);font:inherit;outline:none;margin:8px 0 12px}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b9d7ff20}
 button{border:1px solid #829bb9;background:#d7e8ff;color:#0a111b;padding:12px 18px;border-radius:9px;font-weight:750;letter-spacing:.06em;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:transparent;color:var(--accent);border-color:#40536d}
-.row{display:flex;gap:10px;flex-wrap:wrap}.feedback{min-height:28px;color:var(--bad);margin-top:8px}.hint{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px}.hint button{padding:7px 11px;font-size:12px;margin-left:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.feedback{min-height:28px;color:var(--bad);margin-top:8px}.hint button{padding:7px 11px;font-size:12px;margin-left:8px}
 .progress{height:5px;background:#1d2938;border-radius:10px;overflow:hidden;margin:12px 0 24px}.bar{height:100%;width:0;background:#b9d7ff;transition:width .3s}
 .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .hidden{display:none!important}.success{color:var(--good)}.small{font-size:13px;color:var(--muted)}.center{text-align:center}.symbol{font:40px ui-monospace,monospace;color:var(--accent);margin:18px 0}
@@ -60,25 +60,24 @@ html.binary-reveal .binary-clue {
  <section id="gate" class="panel">
   <div class="tag">Access terminal · 00</div>
   <h1>SECRET: 8</h1>
-  <p class="sub">The archive is locked. The first key is hidden in the video. Count each group of knocks and enter the eight digits.</p>
+  <p class="sub">The archive is locked. An eight-digit key is required.</p>
   <div class="code">_ _ _ _ _ _ _ _</div>
   <input id="gateInput" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="8-digit access key" aria-label="Eight digit access key">
   <button onclick="unlock()">ENTER ARCHIVE</button>
   <div id="gateFeedback" class="feedback" aria-live="polite"></div>
-  <p class="small">No hints are stored outside this page. Take your time.</p>
+  <p class="small"> </p>
  </section>
 
  <section id="game" class="panel hidden">
-  <div class="meta"><span id="levelLabel">LEVEL 01 / 10</span><span id="difficulty">EASY</span></div>
+  <div class="meta"><span id="levelLabel">LEVEL 01 / 10</span><span>ARCHIVE FILE</span></div>
   <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="tag" id="category">Observation</div>
+  <div class="tag">RESTRICTED RECORD</div>
   <h2 id="title"></h2>
   <div id="puzzle" class="code" style="font-size:clamp(18px,4vw,24px);letter-spacing:.04em"></div>
   <p id="instruction" class="sub"></p>
   <input id="answer" autocomplete="off" placeholder="Your answer" aria-label="Puzzle answer">
-  <div class="row"><button onclick="checkAnswer()">SUBMIT ANSWER</button><button class="secondary" onclick="showHint()">HINT</button></div>
+  <div class="row"><button onclick="checkAnswer()">SUBMIT ANSWER</button></div>
   <div id="feedback" class="feedback" aria-live="polite"></div>
-  <div id="hint" class="hint hidden"></div>
  </section>
 
  <section id="ending" class="panel hidden center">
@@ -87,43 +86,39 @@ html.binary-reveal .binary-clue {
   <h1 style="font-size:clamp(30px,7vw,46px)">YOU FOUND IT.</h1>
   <p class="sub">Ten layers. Ten answers. One archive.</p>
   <p class="success">FINAL FILE: THE CURIOUS MIND</p>
-  <p class="small">You followed the clues instead of giving up. The archive is yours to explore again.</p>
+  <p class="small">Access recorded. The archive remains sealed to outsiders.</p>
   <button class="secondary" onclick="location.reload()">RESTART</button>
  </section>
  <footer>SECRET: 8 · A ten-level puzzle trail · Best experienced with sound</footer>
 </main>
 <script>
 const puzzles = [
- {level:"01",difficulty:"EASY",category:"Riddle",title:"A voice with no mouth",puzzle:"I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",instruction:"Enter one word.",answer:["echo"],hint:"You may hear it when you shout in a canyon."},
- {level:"02",difficulty:"EASY",category:"Caesar cipher",title:"One step back",puzzle:"Uif tfdsfu jt voefs uif tubst.",instruction:"Shift every letter one place BACK in the alphabet. Then enter the hidden two-word phrase without punctuation.",answer:["the secret is under the stars","thesecretisunderthestars"],hint:"U becomes T, and B becomes A. Keep spaces between the words when you read it."},
- {level:"03",difficulty:"EASY / MEDIUM",category:"Binary",title:"Machine language",puzzle:"01001011 01000101 01011001",instruction:"Decode the three 8-bit binary groups as ASCII letters. Enter the word.",answer:["key"],hint:"Each group of eight bits represents one character. An ASCII binary converter would help, but you can also work it out bit by bit."},
- {level:"04",difficulty:"MEDIUM",category:"Wordplay",title:"Look at me",puzzle:"I show you everything, but I never speak. I copy your movements, but I never move first. What am I?",instruction:"Enter one word.",answer:["mirror"],hint:"You might find one in a bathroom."},
- {level:"05",difficulty:"MEDIUM",category:"Number sequence",title:"The next mark",puzzle:"1 · 1 · 2 · 3 · 5 · 8 · ?",instruction:"Find the next number in the sequence.",answer:["13"],hint:"After the first two numbers, each number is the sum of the two before it."},
- {level:"06",difficulty:"MEDIUM / HARD",category:"Morse code",title:"Dots and dashes",puzzle:"... / . / -.-. / .-. / . / -",instruction:"Decode the Morse code. Enter the resulting six-letter word.",answer:["secret"],hint:"A slash separates letters. The first letter is S (three dots)."},
- {level:"07",difficulty:"HARD",category:"Logic",title:"Three boxes",puzzle:"There are three boxes: RED, BLUE and GREEN. Only one contains a key. Exactly ONE label is true.\n\nRED: “The key is not here.”\nBLUE: “The key is in RED.”\nGREEN: “The key is not in BLUE.”\n\nWhich box contains the key?",instruction:"Enter RED, BLUE or GREEN.",answer:["blue"],hint:"Test each possible location. Count how many statements become true; exactly one must be true."},
- {level:"08",difficulty:"HARD",category:"Pattern",title:"A quiet alphabet",puzzle:"The first letters are hidden in plain sight:\n\nSilent halls echo. Only footsteps answer. Underneath, old stones wait. No one is here. Darkness listens.\n\nWhat four-letter word do they form?",instruction:"Use the first letter of each sentence. Enter the word.",answer:["sound"],hint:"Read vertically, not across. Take the first character from each sentence."},
- {level:"09",difficulty:"VERY HARD",category:"Coordinates",title:"The grid remembers",puzzle:"Use A=1, B=2, C=3 … Z=26.\n\n(12,1) · (9,4) · (25)\n\nThe first number is the letter. The second number is a shift BACK by that many places. Decode the three groups.",instruction:"Enter the three-letter result.",answer:["key"],hint:"For each pair, start with the alphabet letter named by the first number, then move backward by the second. The last group has no shift."},
- {level:"10",difficulty:"FINAL",category:"Final sequence",title:"The last lock",puzzle:"You have collected three clues:\n\nECHO → a sound that returns\nKEY → what opens a lock\nMIRROR → what reverses an image\n\nTake the FIRST letter of each answer, then reverse the order. Add the number of letters in “ARCHIVE”.",instruction:"Enter the three letters followed by the number (example format: ABC7).",answer:["mke7"],hint:"First letters: E, K, M. Reverse them. ARCHIVE has seven letters."}
+ {level:"01",title:"Record 01",puzzle:"ZOHKVD\n\nThe alphabet has moved, but not randomly. Its wheel has turned seven places.",instruction:"Enter the recovered six-letter word.",answer:["shadow"]},
+ {level:"02",title:"Record 02",puzzle:"EPRUCN\n\nA repeating key lies over this text. The key is the answer to the previous record.",instruction:"Recover the six-letter plaintext.",answer:["mirror"]},
+ {level:"03",title:"Record 03",puzzle:"4F 52 42 49 54\n\nThe archive stores characters as pairs of hexadecimal digits.",instruction:"Enter the decoded five-letter word.",answer:["orbit"]},
+ {level:"04",title:"Record 04",puzzle:"Three sealed rooms: A, B and C. One contains the object.\n\nA: “The object is not in B.”\nB: “The object is in C.”\nC: “The object is not in C.”\n\nExactly one statement is true.",instruction:"Enter the room letter.",answer:["b"]},
+ {level:"05",title:"Record 05",puzzle:"2 · 3 · 5 · 9 · 17 · 33 · ?",instruction:"Enter the next integer.",answer:["65"]},
+ {level:"06",title:"Record 06",puzzle:"... .. --. -. .- .-..",instruction:"Enter the decoded word.",answer:["signal"]},
+ {level:"07",title:"Record 07",puzzle:"33 · 34 · 42 · 44 · 23\n\nA five-by-five square contains the alphabet. I and J share one cell. Each pair is row, then column.",instruction:"Enter the five-letter word.",answer:["north"]},
+ {level:"08",title:"Record 08",puzzle:"A record was split into five lines and filed out of order.\n\nA — Ash covers the empty frame.\nL — Letters remain where the dust settled.\nV — Voices stop at the sealed door.\nU — Under the floor, the old hinges wait.\nT — Time leaves no signature.\n\nThe filing sequence is 3 — 1 — 4 — 2 — 5.",instruction:"Read the restored initials as one word.",answer:["vault"]},
+ {level:"09",title:"Record 09",puzzle:"PWGALE\n\nThe previous record's answer is not the key. Use the answer from Record 07 as a repeating alphabet key; decrypt by moving each encoded letter backward by its key letter's A1Z26 value minus one.",instruction:"Enter the six-letter plaintext.",answer:["cipher"]},
+ {level:"10",title:"Record 10",puzzle:"The first nine records describe what was hidden, how it was transformed, where it was kept, and how it was recovered.\n\nName the place represented by the entire sequence.",instruction:"Enter one word.",answer:["archive"]}
 ];
 let current=0;
 function unlock(){
  const v=document.getElementById('gateInput').value.replace(/\s/g,'');
  const f=document.getElementById('gateFeedback');
  if(v==="21324132"){document.getElementById('gate').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render();}
- else f.textContent="ACCESS DENIED. Listen to the knocks again.";
+ else f.textContent="ACCESS DENIED.";
 }
 function render(){
  const p=puzzles[current];
  document.getElementById('levelLabel').textContent=`LEVEL ${p.level} / 10`;
- document.getElementById('difficulty').textContent=p.difficulty;
- document.getElementById('category').textContent=p.category;
  document.getElementById('title').textContent=p.title;
  document.getElementById('puzzle').textContent=p.puzzle;
  document.getElementById('instruction').textContent=p.instruction;
  document.getElementById('answer').value="";
  document.getElementById('feedback').textContent="";
- document.getElementById('hint').classList.add('hidden');
- document.getElementById('hint').textContent="";
  document.getElementById('bar').style.width=`${current/10*100}%`;
  document.getElementById('answer').focus();
 }
@@ -134,21 +129,17 @@ function checkAnswer(){
  if(p.answer.map(normalize).includes(v)){
   current++;
   if(current>=puzzles.length){document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');}
-  else {document.getElementById('feedback').textContent="Correct. The next layer is opening…";document.getElementById('feedback').className="feedback success";setTimeout(render,650);}
- } else {document.getElementById('feedback').textContent="Not quite. Check the clue and try again.";document.getElementById('feedback').className="feedback";}
+  else {document.getElementById('feedback').textContent="Accepted.";document.getElementById('feedback').className="feedback success";setTimeout(render,650);}
+ } else {document.getElementById('feedback').textContent="ACCESS REJECTED.";document.getElementById('feedback').className="feedback";}
 }
-function showHint(){const h=document.getElementById('hint');h.textContent="HINT: "+puzzles[current].hint;h.classList.remove('hidden');}
 document.getElementById('gateInput').addEventListener('keydown',e=>{if(e.key==="Enter")unlock();});
 document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==="Enter")checkAnswer();});
-
-// The inversion button is removed. Tap an empty area of the page to reveal/hide the corner code.
 document.addEventListener('click', (e) => {
   if (e.target.closest('button, input, textarea, a')) return;
   if (e.target === document.body || e.target.tagName === 'MAIN' || e.target.classList.contains('panel')) {
     document.documentElement.classList.toggle('binary-reveal');
   }
 });
-
 </script>
 </body>
 </html>
