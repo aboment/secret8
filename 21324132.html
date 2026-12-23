@@ -74,7 +74,7 @@ html.binary-reveal .binary-clue {
   <div class="tag">RESTRICTED RECORD</div>
   <h2 id="title"></h2>
   <div id="puzzle" class="code" style="font-size:clamp(18px,4vw,24px);letter-spacing:.04em"></div>
-  <p id="instruction" class="sub"></p>
+  <p id="instruction" class="sub" hidden></p>
   <input id="answer" autocomplete="off" placeholder="Your answer" aria-label="Puzzle answer">
   <div class="row"><button onclick="checkAnswer()">SUBMIT ANSWER</button></div>
   <div id="feedback" class="feedback" aria-live="polite"></div>
@@ -93,16 +93,16 @@ html.binary-reveal .binary-clue {
 </main>
 <script>
 const puzzles = [
- {level:"01",title:"Record 01",puzzle:"ZOHKVD\n\nThe alphabet has moved, but not randomly. Its wheel has turned seven places.",instruction:"Enter the recovered six-letter word.",answer:["shadow"]},
- {level:"02",title:"Record 02",puzzle:"EPRUCN\n\nA repeating key lies over this text. The key is the answer to the previous record.",instruction:"Recover the six-letter plaintext.",answer:["mirror"]},
- {level:"03",title:"Record 03",puzzle:"4F 52 42 49 54\n\nThe archive stores characters as pairs of hexadecimal digits.",instruction:"Enter the decoded five-letter word.",answer:["orbit"]},
- {level:"04",title:"Record 04",puzzle:"Three sealed rooms: A, B and C. One contains the object.\n\nA: “The object is not in B.”\nB: “The object is in C.”\nC: “The object is not in C.”\n\nExactly one statement is true.",instruction:"Enter the room letter.",answer:["b"]},
- {level:"05",title:"Record 05",puzzle:"2 · 3 · 5 · 9 · 17 · 33 · ?",instruction:"Enter the next integer.",answer:["65"]},
- {level:"06",title:"Record 06",puzzle:"... .. --. -. .- .-..",instruction:"Enter the decoded word.",answer:["signal"]},
- {level:"07",title:"Record 07",puzzle:"33 · 34 · 42 · 44 · 23\n\nA five-by-five square contains the alphabet. I and J share one cell. Each pair is row, then column.",instruction:"Enter the five-letter word.",answer:["north"]},
- {level:"08",title:"Record 08",puzzle:"A record was split into five lines and filed out of order.\n\nA — Ash covers the empty frame.\nL — Letters remain where the dust settled.\nV — Voices stop at the sealed door.\nU — Under the floor, the old hinges wait.\nT — Time leaves no signature.\n\nThe filing sequence is 3 — 1 — 4 — 2 — 5.",instruction:"Read the restored initials as one word.",answer:["vault"]},
- {level:"09",title:"Record 09",puzzle:"PWGALE\n\nThe previous record's answer is not the key. Use the answer from Record 07 as a repeating alphabet key; decrypt by moving each encoded letter backward by its key letter's A1Z26 value minus one.",instruction:"Enter the six-letter plaintext.",answer:["cipher"]},
- {level:"10",title:"Record 10",puzzle:"The first nine records describe what was hidden, how it was transformed, where it was kept, and how it was recovered.\n\nName the place represented by the entire sequence.",instruction:"Enter one word.",answer:["archive"]}
+ {level:"01",title:"Record 01",puzzle:"01010011 01001000 01000001 01000100 01000101",instruction:"",answer:["shade"]},
+ {level:"02",title:"Record 02",puzzle:"XJHWJY",instruction:"",answer:["secret"]},
+ {level:"03",title:"Record 03",puzzle:"4D 49 52 52 4F 52",instruction:"",answer:["mirror"]},
+ {level:"04",title:"Record 04",puzzle:"A: The object is in B.\nB: The object is not in B.\nC: The object is not in A.\n\nExactly one statement is true.",instruction:"",answer:["a"]},
+ {level:"05",title:"Record 05",puzzle:"3 · 8 · 18 · 38 · 78 · ?",instruction:"",answer:["158"]},
+ {level:"06",title:"Record 06",puzzle:".-.. .- -... -.-- .-. .. -. - ....",instruction:"",answer:["labyrinth"]},
+ {level:"07",title:"Record 07",puzzle:"33 · 34 · 42 · 44 · 23",instruction:"",answer:["north"]},
+ {level:"08",title:"Record 08",puzzle:"A — Ash covers the frame.\nB — Letters remain.\nC — Time has no witness.\nD — Voices stop here.\nE — Under the silent floor.",instruction:"4 — 1 — 5 — 2 — 3",answer:["vault"]},
+ {level:"09",title:"Record 09",puzzle:"PWGALE",instruction:"",answer:["cipher"]},
+ {level:"10",title:"Record 10",puzzle:"SHADE · SECRET · MIRROR · A · 158 · LABYRINTH · NORTH · VAULT · CIPHER",instruction:"",answer:["archive"]}
 ];
 let current=0;
 function unlock(){
